@@ -8,9 +8,13 @@ const pgClient = new Client({
 async function main() {
     await pgClient.connect();
 
+    const response1 = await pgClient.query("UPDATE users SET password='12345' WHERE username='aman21'");
+
+    console.log(response1)
+
     const response = await pgClient.query("SELECT * FROM users");
 
-    console.log(response)
+    console.log(response.rows)
 };
 
 main()
